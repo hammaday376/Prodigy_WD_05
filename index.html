@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="default-bg">
+    <div class="background-overlay"></div>
+
+    <main class="app-container">
+        <!-- Search Section -->
+        <header class="search-section">
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                <button id="search-btn">Search</button>
+            </div>
+            <button id="geo-btn" title="Use my location">
+                <i data-lucide="map-pin"></i>
+            </button>
+        </header>
+
+        <!-- Main Cloud Card -->
+        <section class="weather-card animate-fade-in" id="weather-display">
+            <div class="loading-spinner hidden" id="spinner"></div>
+
+            <div id="weather-content">
+                <div class="main-info">
+                    <div class="location-container">
+                        <h1 id="city-name">London</h1>
+                        <p id="current-date">Wednesday, 21 January</p>
+                    </div>
+                    <div class="temp-container">
+                        <span id="temperature">12</span><span class="unit">°C</span>
+                    </div>
+                    <div class="condition-container">
+                        <span id="condition-icon-wrapper">
+                            <i data-lucide="cloud-sun" class="weather-icon-large"></i>
+                        </span>
+                        <p id="condition-text">Partly Cloudy</p>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i data-lucide="droplets"></i>
+                        <div class="detail-info">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity">64%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-lucide="wind"></i>
+                        <div class="detail-info">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind-speed">12 km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-lucide="thermometer"></i>
+                        <div class="detail-info">
+                            <span class="label">Feels Like</span>
+                            <span class="value" id="feels-like">10°C</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i data-lucide="sun"></i>
+                        <div class="detail-info">
+                            <span class="label">UV Index</span>
+                            <span class="value" id="uv-index">2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="error-container hidden">
+                <i data-lucide="alert-circle" class="error-icon"></i>
+                <p>Location not found. Please try again.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>API Used: Open-Meteo API</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
